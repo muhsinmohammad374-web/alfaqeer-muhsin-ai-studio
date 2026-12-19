@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALFAQEER MUHSIN | AI Islamic Video Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b1110;
+  color: #f5f0e5;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #344438;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { color: #d6b36b; font-weight: bold; }
+main { max-width: 900px; margin: auto; padding: 25px 18px; }
+.hero { text-align: center; padding: 35px 0; }
+h1 { color: #e2c27c; font-size: 30px; }
+p { color: #b9c0b8; line-height: 1.6; }
+.panel {
+  background: #17221d;
+  padding: 22px;
+  border: 1px solid #344b3b;
+  border-radius: 15px;
+}
+label { display: block; margin: 17px 0 8px; }
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #516352;
+  background: #0d1511;
+  color: white;
+  font-size: 15px;
+}
+textarea { min-height: 130px; resize: vertical; }
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  background: #c5a35e;
+  color: #101710;
+  font-weight: bold;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+}
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #101914;
+  border-radius: 10px;
+  display: none;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #929d92;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ALFAQEER MUHSIN</div>
+  <span>AI STUDIO</span>
+</header>
+
+<main>
+<section class="hero">
+  <h1>AI ISLAMIC VIDEO STUDIO</h1>
+  <p>Transform Islamic stories into cinematic experiences.</p>
+  <p>Create • Inspire • Remind</p>
+</section>
+
+<section class="panel">
+  <h2>Create Your Islamic Video</h2>
+  <p>Describe the Islamic story you want to turn into a video.</p>
+
+  <label for="story">Your video idea</label>
+  <textarea id="story" placeholder="Andika hapa hadithi au mada ya Kiislamu..."></textarea>
+
+  <label for="style">Video style</label>
+  <select id="style">
+    <option>Cinematic Realistic 3D</option>
+    <option>Islamic Historical Documentary</option>
+    <option>Realistic Cinematic</option>
+  </select>
+
+  <label for="language">Narration language</label>
+  <select id="language">
+    <option>Swahili</option>
+    <option>Arabic</option>
+    <option>English</option>
+  </select>
+
+  <label for="duration">Video duration</label>
+  <select id="duration">
+    <option>2–3 minutes</option>
+    <option>30–60 seconds</option>
+    <option>5 minutes</option>
+  </select>
+
+  <button onclick="createVideoPlan()">CREATE VIDEO PLAN</button>
+
+  <div id="result"></div>
+</section>
+</main>
+
+<footer>
+  © 2026 ALFAQEER MUHSIN AI ISLAMIC VIDEO STUDIO
+</footer>
+
+<script>
+function createVideoPlan() {
+  const story = document.getElementById("story").value.trim();
+  const style = document.getElementById("style").value;
+  const language = document.getElementById("language").value;
+  const duration = document.getElementById("duration").value;
+
+  const result = document.getElementById("result");
+
+  if (!story) {
+    alert("Please enter your Islamic video idea.");
+    return;
+  }
+
+  result.style.display = "block";
+  result.innerHTML = `
+    <h3>Your video project</h3>
+    <p><strong>Story:</strong> ${escapeHTML(story)}</p>
+    <p><strong>Style:</strong> ${style}</p>
+    <p><strong>Language:</strong> ${language}</p>
+    <p><strong>Duration:</strong> ${duration}</p>
+    <p>Your project settings are ready. AI video generation will be connected in a future development step.</p>
+  `;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
+</script>
+</body>
+</html>
