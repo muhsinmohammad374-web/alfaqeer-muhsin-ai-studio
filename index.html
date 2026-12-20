@@ -120,12 +120,12 @@ footer {
 </footer>
 
 <script>
+
 function createVideoPlan() {
   const story = document.getElementById("story").value.trim();
   const style = document.getElementById("style").value;
   const language = document.getElementById("language").value;
   const duration = document.getElementById("duration").value;
-
   const result = document.getElementById("result");
 
   if (!story) {
@@ -133,15 +133,119 @@ function createVideoPlan() {
     return;
   }
 
+  const sw = language === "Swahili";
+  const count = duration === "30–60 seconds" ? 4 :
+                duration === "5 minutes" ? 8 : 6;
+
+  const scenes = [
+    {
+      sw: "Utangulizi: Onyesha mazingira yanayohusiana na mada ya hadithi. Tumia mwanga wa asubuhi na kamera inayosogea taratibu.",
+      en: "Opening: Establish the setting related to the story. Use soft morning light and a slow cinematic camera movement."
+    },
+    {
+      sw: "Tukio la kwanza: Mtambulishe mhusika mkuu na mazingira yake. Onyesha hisia zake kwa heshima.",
+      en: "First event: Introduce the main character and their surroundings. Show their emotions respectfully."
+    },
+    {
+      sw: "Changamoto: Onyesha tatizo au jambo linalohitaji uamuzi mwema. Tumia picha pana za sinema.",
+      en: "Challenge: Show the problem or situation requiring a good decision. Use cinematic wide shots."
+    },
+    {
+      sw: "Tendo jema: Onyesha mhusika akichukua hatua yenye huruma na manufaa kwa wengine.",
+      en: "Good deed: Show the character taking a compassionate action that benefits others."
+    },
+    {
+      sw: "Matokeo: Onyesha athari nzuri ya tendo hilo kwa watu waliohusika.",
+      en: "Result: Show the positive effect of the action on the people involved."
+    },
+    {
+      sw: "Funzo: Malizia kwa mandhari tulivu na ujumbe wa kutafakari kuhusu wema na kumridhisha Allah.",
+      en: "Lesson: End with a peaceful scene and a reflection on goodness and seeking Allah's pleasure."
+    },
+    {
+      sw: "Tafakari: Onyesha mazingira ya amani yanayosisitiza ujumbe wa hadithi.",
+      en: "Reflection: Show peaceful surroundings that reinforce the story's message."
+    },
+    {
+      sw: "Hitimisho: Onyesha ujumbe wa mwisho kwenye mandhari nzuri ya sinema.",
+      en: "Closing: Present the final message against a beautiful cinematic background."
+    }
+  ];
+
+  const narration = sw
+    ? "Katika maisha yetu, kila tendo jema lina maana. " +
+      "Tunapokutana na nafasi ya kuwasaidia wengine, tuitumie kwa moyo wa huruma. " +
+      "Tusidharau wema mdogo, kwa sababu Allah anajua matendo yetu. " +
+      "Tujitahidi kufanya mema kwa ikhlasi na bila kutafuta sifa za watu. " +
+      "Hebu tuanze leo kwa tendo moja jema. " +
+      "Allah atujaalie tuwe miongoni mwa wafanyao mema."
+    : "In our lives, every good deed has value. " +
+      "When we have an opportunity to help others, let us act with compassion. " +
+      "Never underestimate a small good deed. " +
+      "Let us do good sincerely, without seeking people's praise. " +
+      "Let us begin today with one good action. " +
+      "May Allah guide us towards goodness.";
+
+  const selectedScenes = scenes.slice(0, count);
+
   result.style.display = "block";
+
   result.innerHTML = `
-    <h3>Your video project</h3>
-    <p><strong>Story:</strong> ${escapeHTML(story)}</p>
-    <p><strong>Style:</strong> ${style}</p>
-    <p><strong>Language:</strong> ${language}</p>
-    <p><strong>Duration:</strong> ${duration}</p>
-    <p>Your project settings are ready. AI video generation will be connected in a future development step.</p>
+    <h2>${sw ? "MPANGO WAKO WA VIDEO" : "YOUR VIDEO PRODUCTION PLAN"}</h2>
+
+    <p><strong>${sw ? "Wazo:" : "Story idea:"}</strong>
+    ${escapeHTML(story)}</p>
+
+    <p><strong>${sw ? "Mtindo:" : "Style:"}</strong>
+    ${escapeHTML(style)}</p>
+
+    <p><strong>${sw ? "Muda:" : "Duration:"}</strong>
+    ${escapeHTML(duration)}</p>
+
+    <p><strong>${sw ? "Uwiano:" : "Aspect ratio:"}</strong> 9:16 Vertical</p>
+
+    <hr>
+
+    <h3>${sw ? "SCRIPT YA SAUTI" : "VOICE-OVER SCRIPT"}</h3>
+    <p>${narration}</p>
+
+    <hr>
+
+    <h3>${sw ? "MAELEZO YA SCENES" : "CINEMATIC SCENES"}</h3>
+
+    ${selectedScenes.map((scene, i) => `
+      <div style="padding:12px;margin:12px 0;background:#17251e;border-radius:10px;">
+        <h4>${sw ? "SEHEMU" : "SCENE"} ${i + 1}</h4>
+        <p>${sw ? scene.sw : scene.en}</p>
+        <p><strong>${sw ? "PROMPT YA VIDEO:" : "VIDEO PROMPT:"}</strong></p>
+        <p>${escapeHTML(style)}, vertical 9:16, cinematic lighting,
+        realistic environment, consistent characters, professional camera,
+        no depiction of prophets. ${escapeHTML(story)}</p>
+      </div>
+    `).join("")}
+
+    <hr>
+
+    <h3>${sw ? "MAELEKEZO YA UEDITI" : "EDITING INSTRUCTIONS"}</h3>
+    <ul>
+      <li>${sw ? "Sauti ya msimulizi iwe wazi na tulivu." : "Use clear, calm narration."}</li>
+      <li>${sw ? "Ongeza subtitles zinazolingana na sauti." : "Add subtitles matching the narration."}</li>
+      <li>${sw ? "Tumia mabadiliko ya scenes taratibu." : "Use smooth scene transitions."}</li>
+      <li>${sw ? "Tumia sauti za mazingira zisizovuruga ujumbe." : "Use subtle ambient sounds."}</li>
+      <li>${sw ? "Hakikisha marejeo ya Qur'an na Hadith yanathibitishwa kabla ya kuchapisha." : "Verify Quran and Hadith references before publishing."}</li>
+    </ul>
+
+    <p><strong>${sw ? "HATUA INAYOFUATA:" : "NEXT STEP:"}</strong>
+    ${sw ? "Tumia prompts hizi kutengeneza scenes kwenye zana ya video." :
+    "Use these prompts to create the scenes with a video-generation tool."}</p>
+
+    <p style="color:#d6b36b;">
+    ${sw ? "Huu ni mpango wa maandalizi, si video iliyotengenezwa." :
+    "This is a production plan, not a rendered video."}
+    </p>
   `;
+
+  result.scrollIntoView({ behavior: "smooth" });
 }
 
 function escapeHTML(value) {
