@@ -214,11 +214,11 @@ function createVideoPlan() {
     <h3>${sw ? "MAELEZO YA SCENES" : "CINEMATIC SCENES"}</h3>
 
     ${selectedScenes.map((scene, i) => `
-      <div style="padding:12px;margin:12px 0;background:#17251e;border-radius:10px;">
+      <div class="scene-card" style="padding:12px;margin:12px 0;background:#17251e;border-radius:10px;">
         <h4>${sw ? "SEHEMU" : "SCENE"} ${i + 1}</h4>
         <p>${sw ? scene.sw : scene.en}</p>
         <p><strong>${sw ? "PROMPT YA VIDEO:" : "VIDEO PROMPT:"}</strong></p>
-        <p>${escapeHTML(style)}, vertical 9:16, cinematic lighting,
+        <p class="scene-prompt">${escapeHTML(style)}, vertical 9:16, cinematic lighting,
         realistic environment, consistent characters, professional camera,
         no depiction of prophets. ${escapeHTML(story)}</p>
       </div>
