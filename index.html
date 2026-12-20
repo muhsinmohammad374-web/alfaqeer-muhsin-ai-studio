@@ -243,11 +243,53 @@ function createVideoPlan() {
     ${sw ? "Huu ni mpango wa maandalizi, si video iliyotengenezwa." :
     "This is a production plan, not a rendered video."}
     </p>
+    <hr>
+
+<h3>VIDEO PLAN TOOLS</h3>
+
+<button onclick="copyFullPlan()">
+  COPY FULL VIDEO PLAN
+</button>
+
+<button onclick="downloadPlan()">
+  DOWNLOAD VIDEO PLAN
+</button>
+
+<button onclick="copyScenePrompts()">
+  COPY SCENE PROMPTS
+</button>
   `;
 
   result.scrollIntoView({ behavior: "smooth" });
 }
 
+  function copyFullPlan() {
+  const result = document.getElementById("result");
+  navigator.clipboard.writeText(result.innerText);
+  alert("Video plan copied!");
+}
+
+function downloadPlan() {
+  const result = document.getElementById("result");
+  const file = new Blob([result.innerText], {
+    type: "text/plain"
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "Alfaqeer-Muhsin-Video-Plan.txt";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function copyScenePrompts() {
+  const prompts = [...document.querySelectorAll(".scene-prompt")]
+    .map((el, i) => "Scene " + (i + 1) + "\n" + el.innerText)
+    .join("\n\n");
+
+  navigator.clipboard.writeText(prompts);
+  alert("Scene prompts copied!");
+}
 function escapeHTML(value) {
   return value.replace(/[&<>"']/g, char => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;",
