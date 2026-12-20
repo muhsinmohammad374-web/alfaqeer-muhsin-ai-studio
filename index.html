@@ -151,5 +151,71 @@ function escapeHTML(value) {
   })[char]);
 }
 </script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let language = "en";
+
+  const translations = {
+    "Create Video Plan": "Tengeneza Mpango wa Video",
+    "CREATE VIDEO PLAN": "TENGENEZA MPANGO WA VIDEO",
+    "Your video project": "Mradi wako wa video",
+    "Story": "Hadithi",
+    "Style": "Mtindo",
+    "Language": "Lugha",
+    "Duration": "Muda",
+    "Enter your Islamic video story": "Andika hadithi yako ya Kiislamu",
+    "Your project settings are ready.": "Mipangilio ya mradi wako iko tayari."
+  };
+
+  const button = document.createElement("button");
+  button.textContent = "Kiswahili";
+  button.style.cssText =
+    "position:fixed;bottom:20px;right:15px;z-index:99999;background:#c99b45;color:#111;padding:14px 20px;border:0;border-radius:30px;font-weight:bold;";
+
+  document.body.appendChild(button);
+
+  const originalTexts = new Map();
+
+  function changeLanguage() {
+    language = language === "en" ? "sw" : "en";
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while (node = walker.nextNode()) {
+      const parent = node.parentElement;
+
+      if (!parent ||
+          ["SCRIPT", "STYLE", "BUTTON"].includes(parent.tagName)) {
+        continue;
+      }
+
+      if (!originalTexts.has(node)) {
+        originalTexts.set(node, node.nodeValue);
+      }
+
+      const original = originalTexts.get(node);
+      const key = original.trim();
+
+      if (language === "sw" && translations[key]) {
+        node.nodeValue = original.replace(key, translations[key]);
+      } else {
+        node.nodeValue = original;
+      }
+    }
+
+    button.textContent =
+      language === "sw" ? "English" : "Kiswahili";
+  }
+
+  button.addEventListener("click", changeLanguage);
+});
+</script>
+
 </body>
 </html>
