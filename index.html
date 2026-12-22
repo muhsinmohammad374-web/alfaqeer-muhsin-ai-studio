@@ -207,7 +207,35 @@ function createVideoPlan() {
     <hr>
 
     <h3>${sw ? "SCRIPT YA SAUTI" : "VOICE-OVER SCRIPT"}</h3>
-    <p>${narration}</p>
+    <p id="narration-text">${narration}</p>
+
+<div style="padding:15px;margin:12px 0;background:#17251e;border-radius:10px;">
+
+<h3>AI VOICE STUDIO</h3>
+<label>Choose narration language:</label>
+
+<select id="voice-language">
+  <option value="sw-TZ">Kiswahili</option>
+  <option value="en-US">English</option>
+</select>
+
+<br><br>
+
+<label>Choose voice:</label>
+
+<select id="voice-style">
+  <option value="male">Adult male</option>
+  <option value="female">Adult female</option>
+  <option value="child">Child voice</option>
+</select>
+
+<br><br>
+
+<button onclick="speakNarration()">▶ LISTEN TO NARRATION</button>
+
+<button onclick="stopNarration()">■ STOP</button>
+
+</div>
 
     <hr>
 
@@ -290,7 +318,39 @@ function copyScenePrompts() {
   navigator.clipboard.writeText(prompts);
   alert("Scene prompts copied!");
 }
-function escapeHTML(value) {
+function speakNarration() {
+  const text = document.getElementById("narration-text").innerText;
+  const language = document.getElementById("voice-language").value;
+  const voiceStyle = document.getElementById("voice-style").value;
+
+  if (!text.trim()) {
+    alert("No narration available!");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = language;
+
+  if (voiceStyle === "male") {
+    speech.pitch = 0.9;
+    speech.rate = 0.95;
+  } else if (voiceStyle === "female") {
+    speech.pitch = 1.15;
+    speech.rate = 1;
+  } else {
+    speech.pitch = 1.35;
+    speech.rate = 0.9;
+  }
+
+  window.speechSynthesis.speak(speech);
+}
+
+function stopNarration() {
+  window.speechSynthesis.cancel();
+}
+  function escapeHTML(value) {
   return value.replace(/[&<>"']/g, char => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;",
     '"':"&quot;", "'":"&#039;"
